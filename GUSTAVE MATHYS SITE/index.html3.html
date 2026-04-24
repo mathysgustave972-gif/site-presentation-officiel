@@ -1,0 +1,47 @@
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="tableau"></tbody>
+</table>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var req = new XMLHttpRequest();
+    req.open("GET", "http://192.168.1.224/ciel2027/api/etudiants", true);
+
+    req.onload = function() {
+        if (req.status >= 200 && req.status < 300) {
+            try {
+                var json = JSON.parse(req.responseText);
+                console.log("Données reçues:", json);
+                var html = "";
+
+                json.forEach(function(val) {
+                    html += "<tr>";
+                    html += "<td>" + val.nom + "</td>";
+                    html += "<td>" + val.prenom + "</td>";
+                    html += "<td>" + val.email + "</td>";
+                    html += "</tr>";
+                });
+
+                document.getElementById("tableau").innerHTML = html;
+            } catch (e) {
+                console.error("Erreur lors du parsing JSON:", e);
+            }
+        } else {
+            console.error("Erreur HTTP:", req.status, req.statusText);
+        }
+    };
+
+    req.onerror = function() {
+        console.error("Erreur de requête");
+    };
+
+    req.send();
+});
+</script>
